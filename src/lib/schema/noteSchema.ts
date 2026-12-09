@@ -13,6 +13,7 @@ const noteSchema = z.object({
 export const createNoteSchema = noteSchema;
 
 export const updateNoteSchema = noteSchema.extend({
+  title: z.string().nullable().optional(),
   id: z.string().min(1, "Note ID is required"),
 });
 
