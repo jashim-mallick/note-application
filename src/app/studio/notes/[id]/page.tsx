@@ -1,5 +1,5 @@
 import DeleteNoteButton from "@/components/Buttons/DeleteNoteButton";
-import { Button } from "@/components/shadcnui/button";
+import { buttonVariants } from "@/components/shadcnui/button";
 import { getBackgroundImage } from "@/lib/backgrounds";
 import { auth } from "@/lib/betterAuth/auth";
 import prisma from "@/lib/database/dbClient";
@@ -95,14 +95,12 @@ const Page = async ({ params }: NotePageProps) => {
       </article>
 
       <div className="mt-6 flex justify-end gap-3">
-        <Button variant="outline">
-          <Link
-            className="flex items-center"
-            href={`/studio/editNote/${note.id}`}>
-            <Pencil className="mr-2 size-4.5" />
-            Edit
-          </Link>
-        </Button>
+        <Link
+          href={`/studio/editNote/${note.id}`}
+          className={buttonVariants({ variant: "outline" })}>
+          <Pencil className="size-4" />
+          Edit
+        </Link>
 
         <DeleteNoteButton noteId={note.id} />
       </div>
