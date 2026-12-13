@@ -160,8 +160,7 @@ export const SessionNavBar = ({
                     />
 
                     <NavItem
-                      //TODO: workable link will be added later
-                      href="/studio"
+                      href="/studio/notes/pinned"
                       label="Pinned"
                       isCollapsed={isCollapsed}
                       renderIcon={(isHovered) => (
@@ -174,7 +173,7 @@ export const SessionNavBar = ({
 
                     <NavItem
                       //TODO: workable link will be added later
-                      href="/studio"
+                      href="/studio/trash"
                       label="Trash"
                       isCollapsed={isCollapsed}
                       renderIcon={(isHover) => (
@@ -247,7 +246,7 @@ export const SessionNavBar = ({
                     <DropdownMenuSeparator className="bg-sidebar-border" />
                     <DropdownMenuItem
                       render={<Link href="/studio" />}
-                      //TODO: workable link will be added later
+                      //TODO: workable link will be added later`
                       className="focus:bg-muted focus:text-sidebar-foreground cursor-pointer gap-2 rounded-md px-3 py-2 text-sm">
                       <UserIcon size={18} />
                       Profile
@@ -256,6 +255,7 @@ export const SessionNavBar = ({
                     <DropdownMenuSeparator className="bg-sidebar-border" />
 
                     <DropdownMenuItem
+                      nativeButton
                       render={<LogOutButton />}
                       className="cursor-pointer rounded-md p-0 focus:bg-transparent"
                     />

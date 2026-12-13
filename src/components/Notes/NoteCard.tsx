@@ -49,8 +49,12 @@ const NoteCard = ({
 }: NoteCardProps) => {
   const backgroundImage = getBackgroundImage(backgroundId ?? null);
 
+  const fullTitle = title?.trim() || "Untitled";
+
   const titleTrimmed =
-    title && title.length > 20 ? title.slice(0, 20).trimEnd() + "..." : title;
+    fullTitle.length > 20 ?
+      `${fullTitle.slice(0, 20).trimEnd()}...`
+    : fullTitle;
 
   const excerpt =
     content.length > 120 ? content.slice(0, 120).trimEnd() + "…" : content;
@@ -73,7 +77,7 @@ const NoteCard = ({
       <Link
         href={`/studio/notes/${id}` as Route}
         className="flex flex-1 flex-col"
-        aria-label={`Open note: ${titleTrimmed ?? "Untitled"}${isPinned ? " (Pinned)" : ""}`}>
+        aria-label={`Open note: ${fullTitle}${isPinned ? " (Pinned)" : ""}`}>
         <CardHeader className="flex items-center gap-1 px-4">
           <CardTitle className="line-clamp-1 text-base">
             {titleTrimmed}
@@ -90,26 +94,28 @@ const NoteCard = ({
       </Link>
 
       {onPinToggle && (
-        <div className="absolute top-2 right-2 z-30">
-          <Button
-            variant="ghost"
-            size="icon"
-            disabled={isLoading}
-            className="bg-background/50 hover:bg-background/80 size-7 shrink-0 backdrop-blur-sm disabled:opacity-50"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onPinToggle(id);
-            }}
-            aria-label={isPinned ? "Unpin note" : "Pin note"}>
-            <Pin
-              className={`size-4 transition-colors ${
-                isPinned ?
-                  "fill-amber-500 text-amber-500"
-                : "text-muted-foreground hover:text-foreground"
-              }`}
-            />
-          </Button>
+        <div className="grid place-items-center">
+          <div className="absolute top-2 right-2 z-30">
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={isLoading}
+              className=""
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onPinToggle(id);
+              }}
+              aria-label={isPinned ? "Unpin note" : "Pin note"}>
+              <Pin
+                className={`size-4 transition-colors ${
+                  isPinned ?
+                    "fill-primary text-primary"
+                  : "text-muted-foreground hover:text-foreground"
+                }`}
+              />
+            </Button>
+          </div>
         </div>
       )}
 
@@ -117,7 +123,7 @@ const NoteCard = ({
         <div className="absolute right-4 flex gap-1 opacity-100 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
           <DropdownMenu>
             <DropdownMenuTrigger
-              className="text-muted-foreground hover:text-foreground bg-background/50 hover:bg-background/80 size-4 rounded-md backdrop-blur-sm"
+              className=""
               disabled={isLoading}
               aria-label="More options">
               <MoreVertical className="size-4" />

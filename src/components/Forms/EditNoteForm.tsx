@@ -106,6 +106,7 @@ const EditNoteForm = ({ note }: EditNoteFormProps) => {
               <Input
                 {...field}
                 id="title"
+                value={field.value ?? ""}
                 placeholder="Title"
                 className="border-0 bg-transparent focus-visible:ring-0"
                 aria-invalid={fieldState.invalid}
