@@ -3,12 +3,12 @@
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { ChevronsUpDown } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import LogOutButton from "../Buttons/LogOutButton";
 import NavItem from "./NavItem";
 
+import Link from "next/link";
 import { Avatar, AvatarFallback } from "../shadcnui/avatar";
 import BookmarkIcon from "../shadcnui/bookmark-icon";
 import DashboardGridIcon from "../shadcnui/DashboardGridIcon";
@@ -59,15 +59,28 @@ const staggerVariants = {
   },
 };
 
+type SessionNavBarProps = {
+  isCollapsed: boolean;
+  setIsCollapsed: (value: boolean) => void;
+  user: {
+    name?: string | null;
+    email?: string | null;
+  } | null;
+};
+
 export const SessionNavBar = ({
   isCollapsed,
   setIsCollapsed,
+  user,
 }: {
   isCollapsed: boolean;
   setIsCollapsed: (value: boolean) => void;
+  user: {
+    name?: string | null;
+    email?: string | null;
+  } | null;
 }) => {
   const [accountOpen, setAccountOpen] = useState(false);
-  const pathname = usePathname();
 
   return (
     <motion.div
@@ -135,7 +148,7 @@ export const SessionNavBar = ({
                   <div className="flex w-full flex-col gap-1">
                     <NavItem
                       //TODO: workable link will be added later
-                      active={pathname?.includes("dashboard") ?? false}
+                      href="/studio"
                       label="Dashboard"
                       isCollapsed={isCollapsed}
                       renderIcon={(isHovered) => (
@@ -148,7 +161,7 @@ export const SessionNavBar = ({
 
                     <NavItem
                       //TODO: workable link will be added later
-                      active={pathname?.includes("Pinned") ?? false}
+                      href="/studio"
                       label="Pinned"
                       isCollapsed={isCollapsed}
                       renderIcon={(isHovered) => (
@@ -161,7 +174,7 @@ export const SessionNavBar = ({
 
                     <NavItem
                       //TODO: workable link will be added later
-                      active={pathname?.includes("Trash") ?? false}
+                      href="/studio"
                       label="Trash"
                       isCollapsed={isCollapsed}
                       renderIcon={(isHover) => (
@@ -175,7 +188,7 @@ export const SessionNavBar = ({
 
                     <NavItem
                       //TODO: workable link will be added later
-                      active={pathname?.includes("profile") ?? false}
+                      href="/studio"
                       label="Profile"
                       isCollapsed={isCollapsed}
                       renderIcon={(isHovered) => (
@@ -215,30 +228,37 @@ export const SessionNavBar = ({
                     align="start"
                     className="border-sidebar-border bg-sidebar text-sidebar-foreground w-64 rounded-xl border p-2 shadow-xl">
                     <div className="flex items-center gap-3 p-2">
-                      <Avatar className="size-9">
-                        <AvatarFallback>Jz</AvatarFallback>
+                      <Avatar className="size-9 shrink-0">
+                        <AvatarFallback className="flex items-center justify-center text-sm leading-none font-medium">
+                          {user?.name?.charAt(0)?.toUpperCase() || "U"}
+                        </AvatarFallback>
                       </Avatar>
 
                       <div className="flex min-w-0 flex-col">
-                        <span className="text-sm font-semibold">Jaz</span>
+                        <span className="text-sm font-semibold">
+                          {user?.name || "User"}
+                        </span>
                         <span className="text-muted-foreground truncate text-xs">
-                          jaz@example.com
+                          {user?.email || "jaz@example.com"}
                         </span>
                       </div>
                     </div>
 
                     <DropdownMenuSeparator className="bg-sidebar-border" />
-
-                    <DropdownMenuItem className="focus:bg-muted focus:text-sidebar-foreground cursor-pointer gap-2 rounded-md px-3 py-2 text-sm">
+                    <DropdownMenuItem
+                      render={<Link href="/studio" />}
+                      //TODO: workable link will be added later
+                      className="focus:bg-muted focus:text-sidebar-foreground cursor-pointer gap-2 rounded-md px-3 py-2 text-sm">
                       <UserIcon size={18} />
                       Profile
                     </DropdownMenuItem>
 
                     <DropdownMenuSeparator className="bg-sidebar-border" />
 
-                    <DropdownMenuItem className="cursor-pointer rounded-md p-0 focus:bg-transparent">
-                      <LogOutButton />
-                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      render={<LogOutButton />}
+                      className="cursor-pointer rounded-md p-0 focus:bg-transparent"
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>

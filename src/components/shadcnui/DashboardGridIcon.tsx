@@ -7,6 +7,7 @@ const DashboardGridIcon = ({
   strokeWidth = 2,
   className = "",
   isHovered = false,
+  ...rest
 }: AnimatedIconProps) => {
   const squares = [
     { x: 3, y: 3, initialX: -1.5, initialY: -1.5 },
@@ -27,7 +28,8 @@ const DashboardGridIcon = ({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
-      style={{ display: "block", flexShrink: 0 }}>
+      style={{ display: "block", flexShrink: 0 }}
+      {...rest}>
       {squares.map((square, index) => (
         <motion.rect
           key={index}

@@ -49,6 +49,9 @@ const NoteCard = ({
 }: NoteCardProps) => {
   const backgroundImage = getBackgroundImage(backgroundId ?? null);
 
+  const titleTrimmed =
+    title && title.length > 20 ? title.slice(0, 20).trimEnd() + "..." : title;
+
   const excerpt =
     content.length > 120 ? content.slice(0, 120).trimEnd() + "…" : content;
 
@@ -70,10 +73,10 @@ const NoteCard = ({
       <Link
         href={`/studio/notes/${id}` as Route}
         className="flex flex-1 flex-col"
-        aria-label={`Open note: ${title ?? "Untitled"}${isPinned ? " (Pinned)" : ""}`}>
+        aria-label={`Open note: ${titleTrimmed ?? "Untitled"}${isPinned ? " (Pinned)" : ""}`}>
         <CardHeader className="flex items-center gap-1 px-4">
           <CardTitle className="line-clamp-1 text-base">
-            {title?.trim() ? title : "Untitled"}
+            {titleTrimmed}
           </CardTitle>
           <span className="text-muted-foreground text-xs">
             {format(new Date(createdAt), "MMM d, yyyy")}

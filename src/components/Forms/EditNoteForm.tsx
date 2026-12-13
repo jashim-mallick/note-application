@@ -4,10 +4,8 @@ import { getBackgroundImage } from "@/lib/backgrounds";
 import { UpdateNoteType, updateNoteSchema } from "@/lib/schema/noteSchema";
 import { updateNoteAction } from "@/server/UpdateNoteAction";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { cn } from "cn";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import BackgroundPicker from "../Notes/BackGroundPicker";
@@ -26,15 +24,13 @@ type EditNoteFormProps = {
 };
 
 const EditNoteForm = ({ note }: EditNoteFormProps) => {
-  const [isExpanded, setIsExpanded] = useState(true);
   const router = useRouter();
-  const formRef = useRef<HTMLFormElement>(null);
 
   const {
     handleSubmit,
     control,
     watch,
-    reset,
+
     formState: { isSubmitting },
   } = useForm<UpdateNoteType>({
     resolver: zodResolver(updateNoteSchema),
@@ -48,25 +44,9 @@ const EditNoteForm = ({ note }: EditNoteFormProps) => {
     },
   });
 
-  const title = watch("title");
   const content = watch("content");
   const backgroundId = watch("backgroundId");
   const backgroundImage = getBackgroundImage(backgroundId ?? null);
-
-  useEffect(() => {
-    if (!isExpanded) return;
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (formRef.current && !formRef.current.contains(e.target as Node)) {
-        if (!title && !content) {
-          setIsExpanded(false);
-          reset();
-        }
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isExpanded, title, content, reset]);
 
   const onSubmit = async (data: UpdateNoteType) => {
     if (!data.content?.trim()) return;
@@ -93,33 +73,19 @@ const EditNoteForm = ({ note }: EditNoteFormProps) => {
     }
   };
 
-  const handleClose = () => {
-    const hasContent = title?.trim() || content?.trim();
-
-    if (hasContent && !confirm("Discard unsaved changes?")) {
-      return;
+  const handleCancel = () => {
+    if (confirm("Discard unsaved changes?")) {
+      router.push("/studio");
     }
-
-    setIsExpanded(false);
-    reset({
-      id: note.id,
-      title: note.title ?? "",
-      content: note.content,
-      backgroundId: note.backgroundId,
-    });
   };
 
   return (
     <div className="mx-auto mb-8 w-full max-w-2xl">
       <form
-        ref={formRef}
         onSubmit={handleSubmit(onSubmit)}
-        className={cn(
-          "bg-card relative isolate rounded-lg border shadow-sm transition-all",
-          isExpanded && "ring-border px-2 ring-1",
-        )}
+        className="bg-card ring-border relative isolate rounded-lg border px-2 shadow-sm ring-1"
         noValidate>
-        {isExpanded && backgroundImage && (
+        {backgroundImage && (
           <div className="absolute inset-0 -z-10 overflow-hidden rounded-lg">
             <Image
               src={backgroundImage}
@@ -132,27 +98,25 @@ const EditNoteForm = ({ note }: EditNoteFormProps) => {
           </div>
         )}
 
-        {isExpanded && (
-          <Controller
-            name="title"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <Input
-                  {...field}
-                  id="title"
-                  placeholder="Title"
-                  className="border-0 bg-transparent focus-visible:ring-0"
-                  aria-invalid={fieldState.invalid}
-                  autoFocus
-                />
-                {fieldState.error && (
-                  <FieldError>{fieldState.error.message}</FieldError>
-                )}
-              </Field>
-            )}
-          />
-        )}
+        <Controller
+          name="title"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <Input
+                {...field}
+                id="title"
+                placeholder="Title"
+                className="border-0 bg-transparent focus-visible:ring-0"
+                aria-invalid={fieldState.invalid}
+                autoFocus
+              />
+              {fieldState.error && (
+                <FieldError>{fieldState.error.message}</FieldError>
+              )}
+            </Field>
+          )}
+        />
 
         <Controller
           name="content"
@@ -163,10 +127,7 @@ const EditNoteForm = ({ note }: EditNoteFormProps) => {
                 {...field}
                 id="content"
                 placeholder="Take a note..."
-                className={cn(
-                  "resize-none border-0 bg-transparent focus-visible:ring-0",
-                  !isExpanded ? "min-h-[40px]" : "min-h-[100px]",
-                )}
+                className="min-h-[100px] resize-none border-0 bg-transparent focus-visible:ring-0"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.error && (
@@ -176,35 +137,33 @@ const EditNoteForm = ({ note }: EditNoteFormProps) => {
           )}
         />
 
-        {isExpanded && (
-          <div className="flex flex-col gap-3 p-3">
-            <Controller
-              name="backgroundId"
-              control={control}
-              render={({ field }) => (
-                <BackgroundPicker
-                  value={field.value ?? null}
-                  onChange={field.onChange}
-                />
-              )}
-            />
+        <div className="flex flex-col gap-3 p-3">
+          <Controller
+            name="backgroundId"
+            control={control}
+            render={({ field }) => (
+              <BackgroundPicker
+                value={field.value ?? null}
+                onChange={field.onChange}
+              />
+            )}
+          />
 
-            <div className="flex justify-end gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={handleClose}
-                disabled={isSubmitting}>
-                Cancel
-              </Button>
-              <Button
-                type="submit"
-                disabled={isSubmitting || !content?.trim()}>
-                {isSubmitting ? "Saving..." : "Save"}
-              </Button>
-            </div>
+          <div className="flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={handleCancel}
+              disabled={isSubmitting}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={isSubmitting || !content?.trim()}>
+              {isSubmitting ? "Saving..." : "Save"}
+            </Button>
           </div>
-        )}
+        </div>
       </form>
     </div>
   );
