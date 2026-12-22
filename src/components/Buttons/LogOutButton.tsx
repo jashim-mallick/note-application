@@ -11,7 +11,7 @@ import LogoutIcon from "../shadcnui/logout-icon";
 type LogOutButtonProps = React.ComponentPropsWithoutRef<"button">;
 
 const LogOutButton = forwardRef<HTMLButtonElement, LogOutButtonProps>(
-  ({ className, onClick, ...props }, ref) => {
+  ({ onClick, ...props }, ref) => {
     const [isHovered, setIsHovered] = useState(false);
     const router = useRouter();
 
@@ -50,7 +50,7 @@ const LogOutButton = forwardRef<HTMLButtonElement, LogOutButtonProps>(
         }}
         variant="ghost"
         size="sm"
-        className={className}>
+        className="hover: flex items-center gap-2 px-3 py-1 text-sm font-medium hover:text-red-600 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none disabled:opacity-50">
         LogOut
         <LogoutIcon isHovered={isHovered} />
       </Button>

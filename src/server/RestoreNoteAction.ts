@@ -5,7 +5,14 @@ import prisma from "@/lib/database/dbClient";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
-const RestoreNoteAction = async (trashId: string) => {
+type RestoreNoteResult = {
+  isSuccess: boolean;
+  message: string;
+};
+
+const RestoreNoteAction = async (
+  trashId: string,
+): Promise<RestoreNoteResult> => {
   try {
     const session = await auth.api.getSession({
       headers: await headers(),
@@ -23,7 +30,7 @@ const RestoreNoteAction = async (trashId: string) => {
       return { isSuccess: false, message: "Note not found in trash" };
     }
 
-    if (trashedNote.expiresAt < new Date()) {
+    if (trashedNote.expiresAt && trashedNote.expiresAt < new Date()) {
       return {
         isSuccess: false,
         message: "Note has expired and cannot be restored",
@@ -47,6 +54,7 @@ const RestoreNoteAction = async (trashId: string) => {
 
     revalidatePath("/studio");
     revalidatePath("/studio/trash");
+    return { isSuccess: true, message: "Note restored successfully" };
   } catch (error) {
     console.error("Error restoring note:", error);
     return {

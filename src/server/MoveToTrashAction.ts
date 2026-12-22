@@ -46,6 +46,7 @@ const MoveToTrashAction = async (noteId: string) => {
 
     revalidatePath("/studio");
     revalidatePath("/studio/trash");
+    return { isSuccess: true, message: "Note moved to trash successfully" };
   } catch (error) {
     console.error("Error moving note to trash:", error);
     return {
