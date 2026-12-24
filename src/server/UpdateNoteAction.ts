@@ -2,7 +2,7 @@
 
 import { auth } from "@/lib/betterAuth/auth";
 import prisma from "@/lib/database/dbClient";
-import { updateNoteSchema } from "@/lib/schema/noteSchema";
+import { updateNoteSchema, UpdateNoteType } from "@/lib/schema/noteSchema";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
@@ -11,12 +11,9 @@ type ActionResult = {
   message: string;
 };
 
-export const updateNoteAction = async (data: {
-  id: string;
-  title?: string | null;
-  content: string;
-  backgroundId?: string | null;
-}): Promise<ActionResult> => {
+export const updateNoteAction = async (
+  data: UpdateNoteType,
+): Promise<ActionResult> => {
   // Add auth check
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -26,7 +23,27 @@ export const updateNoteAction = async (data: {
     return { isSuccess: false, message: "Not authenticated" };
   }
 
-  const validated = updateNoteSchema.safeParse(data);
+  const existingNote = await prisma.note.findFirst({
+    where: { id: data.id, userId: session.user.id },
+    select: { title: true },
+  });
+
+  if (!existingNote) {
+    return { isSuccess: false, message: "Note not found" };
+  }
+
+  const isTitleChanged = data.title !== existingNote.title;
+  if (isTitleChanged && data.title && data.title.length > 70) {
+    return {
+      isSuccess: false,
+      message: "Title must be at most 70 characters",
+    };
+  }
+
+  const validated = updateNoteSchema.safeParse({
+    ...data,
+    title: isTitleChanged ? data.title : existingNote.title,
+  });
   if (!validated.success) {
     return { isSuccess: false, message: "Invalid input data" };
   }

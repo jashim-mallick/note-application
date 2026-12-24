@@ -86,3 +86,17 @@ model Note {
   @@index([createdAt])
   @@map("notes")
 }
+
+model Trash {
+  id           String   @id @default(cuid())
+  userId       String
+  title        String?
+  content      String
+  isPinned     Boolean  @default(false)
+  backgroundId String?
+  originalId   String?
+  deletedAt    DateTime @default(now())
+  expiresAt    DateTime
+
+  @@index([userId, expiresAt])
+}

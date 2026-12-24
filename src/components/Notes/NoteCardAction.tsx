@@ -1,6 +1,6 @@
 "use client";
 
-import DeleteNoteAction from "@/server/DeleteNoteAction";
+import MoveToTrashAction from "@/server/MoveToTrashAction";
 import TogglePinAction from "@/server/TogglePinAction";
 import { Route } from "next";
 import { useRouter } from "next/navigation";
@@ -89,7 +89,7 @@ const NoteCardAction = (props: NoteCardActionsProps) => {
     console.log("Calling deleteNoteAction...");
 
     try {
-      const result = await DeleteNoteAction(id);
+      const result = await MoveToTrashAction(id);
       console.log("Delete result:", result);
 
       if (!result.isSuccess) {
