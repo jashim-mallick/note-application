@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn, UserRoundPlus } from "lucide-react";
 import Link from "next/link";
 import ThemeToggleButton from "../Buttons/ThemeToggleButton";
 import PublicDrawer from "../Drawer/PublicDrawer";
@@ -21,6 +22,18 @@ const PublicHeader = () => {
         </Link>
 
         <nav className="hidden items-center gap-4 text-xl sm:flex">
+          <Link
+            href="/auth/register"
+            className="hover:bg-muted flex items-center gap-1 rounded-md px-2 py-2">
+            <UserRoundPlus size={18} />
+            <span>Register</span>
+          </Link>
+          <Link
+            href="/auth/login"
+            className="hover:bg-muted flex items-center gap-1 rounded-md px-2 py-2">
+            <LogIn size={18} />
+            <span>Login</span>
+          </Link>
           <ThemeToggleButton />
         </nav>
 

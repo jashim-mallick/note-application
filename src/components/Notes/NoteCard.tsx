@@ -136,7 +136,7 @@ const NoteCard = ({
               {onEdit && (
                 <DropdownMenuItem
                   disabled={isLoading}
-                  className="cursor-pointer gap-2"
+                  className="hover:bg-primary hover:text-accent-foreground focus:bg-muted focus:text-primary cursor-pointer gap-2"
                   onClick={() => onEdit(id)}>
                   <Pencil className="size-3.5" />
                   Edit
@@ -148,7 +148,7 @@ const NoteCard = ({
               {onDelete && (
                 <DropdownMenuItem
                   disabled={isLoading}
-                  className="text-destructive focus:text-destructive cursor-pointer gap-2"
+                  className="hover:bg-muted hover:text-primary focus:bg-muted focus:text-primary cursor-pointer gap-2"
                   onClick={() => onDelete(id)}>
                   <Trash2 className="size-3.5" />
                   Delete
