@@ -184,19 +184,6 @@ export const SessionNavBar = ({
                         />
                       )}
                     />
-
-                    <NavItem
-                      //TODO: workable link will be added later
-                      href="/studio"
-                      label="Profile"
-                      isCollapsed={isCollapsed}
-                      renderIcon={(isHovered) => (
-                        <UserIcon
-                          size={20}
-                          isHovered={isHovered}
-                        />
-                      )}
-                    />
                   </div>
                 </ScrollArea>
               </div>

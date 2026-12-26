@@ -31,16 +31,13 @@ const NavItem = ({ href, label, isCollapsed, renderIcon }: NavItemProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const pathname = usePathname();
   const iconSlot = "flex size-4 shrink-0 items-center justify-center";
-  const active =
-    href === "/" ?
-      pathname === "/"
-    : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (path: string) => pathname === path;
 
   const navItemClass = cn(
     "flex h-8 w-full flex-row items-center gap-2 rounded-md px-2 py-1.5 transition",
-    active ? "bg-muted " : (
-      "text-muted-foreground hover:bg-muted hover:text-primary"
-    ),
+    isActive(href) ?
+      "bg-muted text-primary font-medium"
+    : "text-muted-foreground hover:bg-primary hover:text-accent-foreground",
   );
 
   return (
@@ -48,7 +45,7 @@ const NavItem = ({ href, label, isCollapsed, renderIcon }: NavItemProps) => {
       href={href}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      aria-current={active ? "page" : undefined}
+      aria-current={isActive(href) ? "page" : undefined}
       aria-label={isCollapsed ? label : undefined}
       title={isCollapsed ? label : undefined}
       className={navItemClass}>
