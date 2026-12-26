@@ -24,13 +24,14 @@ const PublicHeader = () => {
         <nav className="hidden items-center gap-4 text-xl sm:flex">
           <Link
             href="/auth/register"
-            className="hover:bg-muted flex items-center gap-1 rounded-md px-2 py-2">
+            className="hover:bg-muted hover:text-foreground flex items-center gap-1 rounded-md px-2 py-2">
             <UserRoundPlus size={18} />
             <span>Register</span>
           </Link>
+
           <Link
             href="/auth/login"
-            className="hover:bg-muted flex items-center gap-1 rounded-md px-2 py-2">
+            className="hover:bg-muted hover:text-foreground flex items-center gap-1 rounded-md px-2 py-2">
             <LogIn size={18} />
             <span>Login</span>
           </Link>

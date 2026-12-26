@@ -5,6 +5,41 @@ import Image from "next/image";
 
 const predefinedBackgrounds = [
   { id: "none", name: "Default", image: null },
+  { id: "solid-red", name: "Solid Red", image: "/backgrounds/solidRed.jpg" },
+  {
+    id: "solid-peach",
+    name: "Solid Peach",
+    image: "/backgrounds/solidPeach.jpg",
+  },
+  {
+    id: "solid-slate",
+    name: "Solid Slate",
+    image: "/backgrounds/solidSlate.jpg",
+  },
+  { id: "solid-moss", name: "Solid Moss", image: "/backgrounds/solidMoss.jpg" },
+  {
+    id: "solid-purple",
+    name: "Solid Purple",
+    image: "/backgrounds/solidPurple.jpg",
+  },
+  {
+    id: "solid-beige",
+    name: "Solid Beige",
+    image: "/backgrounds/solidBeige.jpg",
+  },
+  { id: "solid-mint", name: "Solid Mint", image: "/backgrounds/solidMint.jpg" },
+  {
+    id: "solid-dusk-green",
+    name: "Solid Dusk Green",
+    image: "/backgrounds/solidDuskGreen.jpg",
+  },
+  { id: "solid-pink", name: "Solid Pink", image: "/backgrounds/solidPink.jpg" },
+  { id: "solid-gray", name: "Solid Gray", image: "/backgrounds/solidGray.jpg" },
+  {
+    id: "solid-green",
+    name: "Solid Green",
+    image: "/backgrounds/solidGreen.jpg",
+  },
   { id: "aurora", name: "Aurora", image: "/backgrounds/aurora.jpg" },
   { id: "blue-dot", name: "Blue Dot", image: "/backgrounds/bluedot.jpg" },
   { id: "blue-line", name: "Blue Line", image: "/backgrounds/blueline.jpg" },
@@ -42,7 +77,6 @@ const predefinedBackgrounds = [
   { id: "round", name: "Round", image: "/backgrounds/round.jpg" },
   { id: "shine", name: "Shine", image: "/backgrounds/shine.jpg" },
   { id: "sky", name: "Sky", image: "/backgrounds/sky.jpg" },
-  { id: "wave", name: "Wave", image: "/backgrounds/wave.jpg" },
   { id: "white-art", name: "White Art", image: "/backgrounds/whiteart.jpg" },
   { id: "white-fold", name: "White Fold", image: "/backgrounds/whitefold.jpg" },
   {

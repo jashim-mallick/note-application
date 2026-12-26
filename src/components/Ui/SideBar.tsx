@@ -8,7 +8,6 @@ import { useState } from "react";
 import LogOutButton from "../Buttons/LogOutButton";
 import NavItem from "./NavItem";
 
-import Link from "next/link";
 import { Avatar, AvatarFallback } from "../shadcnui/avatar";
 import BookmarkIcon from "../shadcnui/bookmark-icon";
 import DashboardGridIcon from "../shadcnui/DashboardGridIcon";
@@ -21,7 +20,6 @@ import {
 } from "../shadcnui/dropdown-menu";
 import { ScrollArea } from "../shadcnui/scroll-area";
 import TrashIcon from "../shadcnui/trash-icon";
-import UserIcon from "../shadcnui/user-icon";
 
 const sidebarVariants = {
   open: { width: "15rem" },
@@ -229,15 +227,6 @@ export const SessionNavBar = ({
                         </span>
                       </div>
                     </div>
-
-                    <DropdownMenuSeparator className="bg-sidebar-border" />
-                    <DropdownMenuItem
-                      render={<Link href="/studio" />}
-                      //TODO: workable link will be added later`
-                      className="focus:bg-muted focus:text-sidebar-foreground cursor-pointer gap-2 rounded-md px-3 py-2 text-sm">
-                      <UserIcon size={18} />
-                      Profile
-                    </DropdownMenuItem>
 
                     <DropdownMenuSeparator className="bg-sidebar-border" />
 
