@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
-    "lint": "eslint",
-    "prod": "prisma generate && eslint && next build && next start",
-    "migrate": "bunx prisma migrate dev && bunx prisma generate",
-    "studio": "prisma studio --browser none"
+    "build": "node ./node_modules/prisma/build/index.js generate && node ./node_modules/next/dist/bin/next build",
+    "start": "node ./node_modules/next/dist/bin/next start",
+    "lint": "eslint .",
+    "prod": "npm run build && npm run start",
+    "migrate": "node ./node_modules/prisma/build/index.js migrate dev && node ./node_modules/prisma/build/index.js generate",
+    "studio": "node ./node_modules/prisma/build/index.js studio --browser none"
   },
   "dependencies": {
     "@base-ui/react": "1.8.0",
